@@ -195,6 +195,18 @@
       </p>
     </div>
 
+    <!-- Important partnership disclaimer -->
+    <div class="partners-disclaimer">
+      <span class="partners-disclaimer-icon" aria-hidden="true">!</span>
+      <div>
+        <strong>تنويه بشأن الشراكات</strong>
+        <p>
+          الجهات المذكورة أدناه جهات مستهدفة للتعاون مستقبلًا فقط.
+          لا توجد حاليًا شراكات أو موافقات رسمية أو إحالات معتمدة معها.
+          أي تعاون مستقبلي مشروط بموافقتها الرسمية.
+        </p>
+      </div>
+    </div>
 
     <!-- Partner cards -->
     <div class="partners-grid">
@@ -238,7 +250,7 @@
 
         <span class="partner-category">رعاية متخصصة</span>
 
-        <h3>مركز العلاج الاجتماعي</h3>
+        <h3>مراكز العلاج المتخصصة</h3>
 
         <p>
           مؤسسات ومراكز مؤهلة يمكن بحث التعاون معها لتسهيل
@@ -269,7 +281,7 @@
 
         <span class="partner-category">دعم مجتمعي</span>
 
-        <h3>بيت التطوع</h3>
+        <h3>فرق التطوع والمبادرات المجتمعية</h3>
 
         <p>
           فرق تطوعية ومبادرات تهدف إلى تنظيم الأنشطة المجتمعية
@@ -292,6 +304,65 @@
 
     </div>
 
+    <!-- Safe cooperation principles -->
+    <div class="partners-principles">
+
+      <div class="partners-principles-heading">
+        <span class="eyebrow eyebrow-dark">الخصوصية والثقة أولًا</span>
+        <h3>جاهزية للتعاون والربط الآمن مستقبلًا</h3>
+        <p>
+          أي تعاون أو إحالة مستقبلية يجب أن يحترم خصوصية
+          المشاركين وحقوقهم.
+        </p>
+      </div>
+
+      <div class="partners-principles-grid">
+
+        <article class="partner-principle">
+          <span aria-hidden="true">01</span>
+          <h4>موافقة رسمية أولًا</h4>
+          <p>
+            لا يتم الإعلان عن شراكة أو تفعيل أي ربط قبل
+            الحصول على موافقة رسمية.
+          </p>
+        </article>
+
+        <article class="partner-principle">
+          <span aria-hidden="true">02</span>
+          <h4>موافقة المشارك</h4>
+          <p>
+            لا تتم مشاركة بيانات أي شخص مع جهة أخرى
+            دون موافقة صريحة ومحددة.
+          </p>
+        </article>
+
+        <article class="partner-principle">
+          <span aria-hidden="true">03</span>
+          <h4>أقل قدر من البيانات</h4>
+          <p>
+            لا يتم جمع أو مشاركة بيانات أكثر مما
+            تتطلبه الخدمة المعتمدة.
+          </p>
+        </article>
+
+        <article class="partner-principle">
+          <span aria-hidden="true">04</span>
+          <h4>قنوات اتصال آمنة</h4>
+          <p>
+            يتطلب الربط المستقبلي قنوات مشفرة ونظامًا
+            خلفيًا آمنًا وسجلًا للعمليات.
+          </p>
+        </article>
+
+      </div>
+    </div>
+
+    <p class="partners-footnote">
+      هذا القسم تعريفي فقط، ولا ينفذ إحالات علاجية أو يرسل
+      بيانات الزوار إلى أي جهة.
+    </p>
+
+  </div>
 </section>
 
     <section class="videos-section section-pad" id="videos" aria-labelledby="videosTitle">
@@ -367,6 +438,9 @@
             <div><span class="form-step">نموذج التسجيل</span><h3>بيانات المشاركة</h3></div>
             <span class="required-note"><b>*</b> حقول إلزامية</span>
           </div>
+
+          <div class="setup-notice" id="setupNotice" role="status" hidden>
+            لم يتم تفعيل الإرسال بعد. لن تُستقبل التسجيلات حتى يكتمل إعداد EmailJS وreCAPTCHA في ملف <code>script.js</code>.
           </div>
 
           <form id="registrationForm" novalidate>
@@ -385,8 +459,8 @@
 
               <div class="field">
                 <label for="age">السن <b>*</b></label>
-                <input id="age" name="age" type="number" inputmode="numeric" min="12" max="100" step="1" placeholder="مثال: 12" required aria-describedby="ageHint">
-                <small class="field-hint" id="ageHint">التسجيل متاح لمن يبلغ 12 عامًا فأكثر.</small>
+                <input id="age" name="age" type="number" inputmode="numeric" min="18" max="100" step="1" placeholder="مثال: 18" required aria-describedby="ageHint">
+                <small class="field-hint" id="ageHint">التسجيل متاح لمن يبلغ 18 عامًا فأكثر.</small>
               </div>
 
               <div class="field">
@@ -415,13 +489,12 @@
               </div>
 
               <div class="field field-full">
-                <label for="job">اكتب حالتك <b>*</b></label>
-                <input id="job" name="job" type="text" autocomplete="off"
-                  placeholder="اكتب حالتك هنا"
-                  minlength="2" maxlength="120" required>
+                <label for="job">اكتب حالتك<b>*</b></label>
+                <input id="job" name="job" type="text" autocomplete="organization-title" placeholder="مثال: طالب، موظف، عمل حر" minlength="2" maxlength="120" required>
                 <small class="field-hint">اكتب حالتك باختصار وبوضوح.</small>
               </div>
-              
+            </div>
+
             <!-- Honeypot: يجب أن يظل فارغًا؛ لا تملأه أدوات الوصول أو المستخدمون. -->
             <div class="honeypot" aria-hidden="true">
               <label for="website">اترك هذا الحقل فارغًا</label>
@@ -444,7 +517,7 @@
                 <span class="button-arrow" aria-hidden="true">←</span>
                 <span class="button-spinner" aria-hidden="true"></span>
               </button>
-              <p class="secure-note"><span aria-hidden="true"></span></p>
+              <p class="secure-note"><span aria-hidden="true">▣</span> لا نطلب أي تفاصيل صحية أو معلومات عن تاريخ التعاطي.</p>
             </div>
 
             <div class="form-message" id="formMessage" role="status" aria-live="polite" hidden></div>
@@ -463,7 +536,7 @@
         <div class="privacy-content">
           <details open>
             <summary>ما البيانات التي نجمعها ولماذا؟</summary>
-            <p>نجمع الاسم ورقم الهاتف والسن والنوع والحالة الاجتماعية والعنوان والوظيفة، إضافة إلى وقت التسجيل، فقط لإدارة طلب المشاركة والتواصل بشأن حملات وأنشطة خطوة جديدة وبسمة أمل.</p>
+            <p>نجمع الاسم ورقم الهاتف والسن والنوع والحالة الاجتماعية والعنوان والوظيفة، إضافة إلى وقت التسجيل، فقط لإدارة طلب المشاركة والتواصل بشأن حملات وأنشطة خطوة جديدة وبسمة أمل. لا نطلب أي معلومات صحية أو تفاصيل عن تاريخ التعاطي أو الحالة العلاجية.</p>
           </details>
           <details>
             <summary>من يمكنه الاطلاع على البيانات؟</summary>
