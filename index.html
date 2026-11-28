@@ -430,7 +430,6 @@
             <span class="promise-icon" aria-hidden="true">✓</span>
             <div><strong>بياناتك ليست للعرض العام</strong><small>لا تظهر بيانات التسجيل على الموقع أو للمشاركين الآخرين.</small></div>
           </div>
-          <div class="contact-mini"><span aria-hidden="true">✉</span><a href="mailto:example@example.org">example@example.org</a></div>
         </div>
 
         <div class="form-card">
@@ -439,8 +438,7 @@
             <span class="required-note"><b>*</b> حقول إلزامية</span>
           </div>
 
-          <div class="setup-notice" id="setupNotice" role="status" hidden>
-            لم يتم تفعيل الإرسال بعد. لن تُستقبل التسجيلات حتى يكتمل إعداد EmailJS وreCAPTCHA في ملف <code>script.js</code>.
+          <div class="setup-notice" id="setupNotice" role="status" hidden><code>script.js</code>.
           </div>
 
           <form id="registrationForm" novalidate>
@@ -487,15 +485,19 @@
                 <label for="address">العنوان <b>*</b></label>
                 <input id="address" name="address" type="text" autocomplete="street-address" placeholder="المنطقة والمدينة" maxlength="180" required>
               </div>
-
               <div class="field field-full">
-                <label for="job">الوظيفة <b>*</b></label>
-                <input id="job" name="job" type="text" autocomplete="organization-title" placeholder="مثال: طالب، موظف، عمل حر" minlength="2" maxlength="120" required>
-                <small class="field-hint">اذكر المهنة أو مجال الدراسة فقط، ولا تكتب معلومات صحية أو شخصية حساسة.</small>
+                <label for="story">اكتب قصتك <b>*</b></label>
+                <textarea
+                  id="story"
+                  name="story"
+                  placeholder="احكيلنا قصتك..."
+                  minlength="10"
+                  maxlength="2000"
+                  rows="6"
+                  required></textarea>
+                <small class="field-hint">شاركنا قصتك والتفاصيل اللي تحب نعرفها.</small>
               </div>
-            </div>
-
-            <!-- Honeypot: يجب أن يظل فارغًا؛ لا تملأه أدوات الوصول أو المستخدمون. -->
+              <!-- Honeypot: يجب أن يظل فارغًا؛ لا تملأه أدوات الوصول أو المستخدمون. -->
             <div class="honeypot" aria-hidden="true">
               <label for="website">اترك هذا الحقل فارغًا</label>
               <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
