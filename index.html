@@ -429,11 +429,18 @@
           <div class="privacy-promise">
             <span class="promise-icon" aria-hidden="true">✓</span>
             <div><strong>بياناتك ليست للعرض العام</strong><small>لا تظهر بيانات التسجيل على الموقع أو للمشاركين الآخرين.</small></div>
+          </div>
+          <div class="contact-mini"><span aria-hidden="true">✉</span><a href="mailto:ahmedtety50@gmail.com">ahmedtety50@gmail.com</a></div>
+        </div>
 
         <div class="form-card">
           <div class="form-card-heading">
             <div><span class="form-step">نموذج التسجيل</span><h3>بيانات المشاركة</h3></div>
             <span class="required-note"><b>*</b> حقول إلزامية</span>
+          </div>
+
+          <div class="setup-notice" id="setupNotice" role="status" hidden>
+            لم يتم تفعيل الإرسال بعد. لن تُستقبل التسجيلات حتى يكتمل إعداد EmailJS وreCAPTCHA في ملف <code>script.js</code>.
           </div>
 
           <form id="registrationForm" novalidate>
@@ -446,14 +453,14 @@
 
               <div class="field">
                 <label for="phone">رقم التليفون <b>*</b></label>
-                <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" maxlength="14" required aria-describedby="phoneHint">
-                <small class="field-hint" id="phoneHint">أدخل رقمًا مصريًا صحيحًا.</small>
+                <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" maxlength="22" required aria-describedby="phoneHint">
+                <small class="field-hint" id="phoneHint">أدخل رقمًا مصريًا أو دوليًا صحيحًا.</small>
               </div>
 
               <div class="field">
                 <label for="age">السن <b>*</b></label>
-                <input id="age" name="age" type="number" inputmode="numeric" min="12" max="100" step="1" placeholder="مثال: 12" required aria-describedby="ageHint">
-                <small class="field-hint" id="ageHint">التسجيل متاح لمن يبلغ 12 عامًا فأكثر.</small>
+                <input id="age" name="age" type="number" inputmode="numeric" min="18" max="100" step="1" placeholder="مثال: 18" required aria-describedby="ageHint">
+                <small class="field-hint" id="ageHint">التسجيل متاح لمن يبلغ 18 عامًا فأكثر.</small>
               </div>
 
               <div class="field">
@@ -480,19 +487,15 @@
                 <label for="address">العنوان <b>*</b></label>
                 <input id="address" name="address" type="text" autocomplete="street-address" placeholder="المنطقة والمدينة" maxlength="180" required>
               </div>
+
               <div class="field field-full">
-                <label for="story">اكتب قصتك <b>*</b></label>
-                <textarea
-                  id="story"
-                  name="story"
-                  placeholder="احكيلنا قصتك..."
-                  minlength="10"
-                  maxlength="2000"
-                  rows="6"
-                  required></textarea>
-                <small class="field-hint">شاركنا قصتك والتفاصيل اللي تحب نعرفها.</small>
+                <label for="job">الوظيفة <b>*</b></label>
+                <input id="job" name="job" type="text" autocomplete="organization-title" placeholder="مثال: طالب، موظف، عمل حر" minlength="2" maxlength="120" required>
+                <small class="field-hint">اذكر المهنة أو مجال الدراسة فقط، ولا تكتب معلومات صحية أو شخصية حساسة.</small>
               </div>
-              <!-- Honeypot: يجب أن يظل فارغًا؛ لا تملأه أدوات الوصول أو المستخدمون. -->
+            </div>
+
+            <!-- Honeypot: يجب أن يظل فارغًا؛ لا تملأه أدوات الوصول أو المستخدمون. -->
             <div class="honeypot" aria-hidden="true">
               <label for="website">اترك هذا الحقل فارغًا</label>
               <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
@@ -537,7 +540,7 @@
           </details>
           <details>
             <summary>من يمكنه الاطلاع على البيانات؟</summary>
-            <p>لا تُعرض البيانات على الموقع أو للزوار أو المشاركين الآخرين. تُرسل بيانات التسجيل إلى بريد مسؤول الحملة <a href="mailto:example@example.org">example@example.org</a> ليطلع عليها المسؤولون المخولون فقط. يجب حماية حساب البريد وعدم مشاركة كلمة مروره.</p>
+            <p>لا تُعرض البيانات على الموقع أو للزوار أو المشاركين الآخرين. تُرسل بيانات التسجيل إلى بريد مسؤول الحملة <a href="mailto:ahmedtety50@gmail.com">ahmedtety50@gmail.com</a> ليطلع عليها المسؤولون المخولون فقط. يجب حماية حساب البريد وعدم مشاركة كلمة مروره.</p>
           </details>
           <details>
             <summary>هل نشارك البيانات مع جهات أخرى؟</summary>
@@ -549,7 +552,7 @@
           </details>
           <details>
             <summary>كيف أطلب حذف بياناتي؟</summary>
-            <p>يمكنك طلب الوصول إلى بياناتك أو تصحيحها أو حذفها بإرسال رسالة إلى <a href="mailto:example@example.org?subject=%D8%B7%D9%84%D8%A8%20%D8%AD%D8%B0%D9%81%20%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA">example@example.org</a> بعنوان «طلب حذف بيانات». سنراجع الطلب ونتعامل معه وفق الالتزامات القانونية المعمول بها.</p>
+            <p>يمكنك طلب الوصول إلى بياناتك أو تصحيحها أو حذفها بإرسال رسالة إلى <a href="mailto:ahmedtety50@gmail.com?subject=%D8%B7%D9%84%D8%A8%20%D8%AD%D8%B0%D9%81%20%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA">ahmedtety50@gmail.com</a> بعنوان «طلب حذف بيانات». سنراجع الطلب ونتعامل معه وفق الالتزامات القانونية المعمول بها.</p>
           </details>
           <p class="policy-meta">جميع الحقوق محفوظة من قبل فريق اعداد المشروع</p>
         </div>
