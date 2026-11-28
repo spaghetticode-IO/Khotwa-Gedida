@@ -84,9 +84,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .hero-shade {
   background:
     linear-gradient(270deg,
-      rgba(18, 48, 34, .86) 0%,
-      rgba(18, 48, 34, .70) 47%,
-      rgba(18, 48, 34, .34) 100%
+      rgba(247, 247, 247, .86) 0%,
+      rgba(247, 247, 247, .48) 47%,
+      rgba(247, 247, 247, .8) 100%
     ),
     linear-gradient(0deg,
       rgba(18, 48, 34, .28),
