@@ -39,7 +39,20 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .site-header { position: sticky; z-index: 100; inset-block-start: 0; background: rgba(255, 254, 250, .94); border-bottom: 1px solid rgba(33, 79, 61, .08); backdrop-filter: blur(16px); }
 .nav-wrap { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
 .brand { display: inline-flex; align-items: center; gap: 11px; color: var(--forest); text-decoration: none; flex: 0 0 auto; }
-.brand-mark { width: 44px; height: 44px; display: grid; place-items: center; color: var(--forest); background: var(--sage); border-radius: 15px 15px 15px 5px; }
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.brand-mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
 .brand-mark svg { width: 34px; height: 34px; }
 .brand-copy { display: grid; line-height: 1.25; }
 .brand-copy strong { font-size: 18px; font-weight: 800; letter-spacing: -.4px; }
