@@ -40,8 +40,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .nav-wrap { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
 .brand { display: inline-flex; align-items: center; gap: 11px; color: var(--forest); text-decoration: none; flex: 0 0 auto; }
 .brand-mark {
-  width: 34px;
-  height: 34px;
+  width: 48px;
+  height: 48px;
   display: flex;
   align-items: center;
   justify-content: center;
