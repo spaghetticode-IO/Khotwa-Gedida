@@ -437,3 +437,25 @@ const CONFIG = Object.freeze({
   initEmailJs();
   loadRecaptcha();
 })();
+
+/* =========================================
+   PARTNERS SECTION
+========================================= */
+
+function initPartners() {
+  const partnerDetails = document.querySelectorAll(
+    ".partner-card .partner-details"
+  );
+
+  partnerDetails.forEach((currentDetails) => {
+    currentDetails.addEventListener("toggle", () => {
+      if (!currentDetails.open) return;
+
+      partnerDetails.forEach((otherDetails) => {
+        if (otherDetails !== currentDetails) {
+          otherDetails.open = false;
+        }
+      });
+    });
+  });
+}
