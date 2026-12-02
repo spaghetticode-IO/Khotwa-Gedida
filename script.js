@@ -536,7 +536,7 @@
       };
 
       document.head.appendChild(captchaScript);
-    }
+      }
 
     function initEmailJs() {
       if (!emailConfigReady() || !window.emailjs || typeof window.emailjs.init !== "function") {
