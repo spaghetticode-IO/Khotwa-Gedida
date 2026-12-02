@@ -700,17 +700,23 @@
     ageInput?.addEventListener("blur", validateAge);
 
     form.addEventListener("input", (event) => {
-      if (event.target !== phoneInput && event.target !== ageInput) {
+      if (
+        event.target !== phoneInput &&
+        event.target !== ageInput
+      ) {
         hideMessage(formMessage);
       }
     });
 
-    form.addEventListener("change", () => hideMessage(formMessage));
+    form.addEventListener("change", () => {
+      hideMessage(formMessage);
+    });
+
     form.addEventListener("submit", handleSubmit);
 
     initEmailJs();
     loadRecaptcha();
-  }
+  } 
 
   /* -----------------------------------------
      Initialize page features
@@ -722,4 +728,5 @@
   initGallery();
   initVideoGallery();
   initRegistration();
-})();
+
+})(); 
