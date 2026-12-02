@@ -17,7 +17,7 @@
     EMAILJS_PUBLIC_KEY: "STjxzSaVWCKIEm1se",
     EMAILJS_SERVICE_ID: "service_cbwc59g",
     EMAILJS_TEMPLATE_ID: "template_63enegg",
-    ENABLE_RECAPTCHA: false,,
+    ENABLE_RECAPTCHA: false,
     MIN_AGE: 12,
     MAX_AGE: 100,
     MIN_FORM_AGE_MS: 2500,
@@ -513,45 +513,6 @@
     }
 
     
-function loadRecaptcha() {
-  if (!CONFIG.ENABLE_RECAPTCHA) {
-    if (captchaWrap) captchaWrap.hidden = true;
-    return;
-  }
-
-  if (!emailConfigReady() || !captchaConfigReady() || !captchaContainer) {
-    if (captchaWrap) captchaWrap.hidden = true;
-    showSetupNotice();
-    return;
-  }
-
-  if (captchaWrap) captchaWrap.hidden = false;
-
-  window.onKhotwaRecaptchaLoaded = renderCaptcha;
-
-  const existingScript = $('script[data-khotwa-recaptcha="true"]');
-  if (existingScript) return;
-
-  const captchaScript = document.createElement("script");
-  captchaScript.src =
-    "https://www.google.com/recaptcha/api.js?onload=onKhotwaRecaptchaLoaded&render=explicit&hl=ar";
-  captchaScript.async = true;
-  captchaScript.defer = true;
-  captchaScript.dataset.khotwaRecaptcha = "true";
-  captchaScript.onerror = () => {
-    captchaReady = false;
-    showMessage(
-      formMessage,
-      "تعذر تحميل خدمة التحقق.",
-      "error"
-    );
-  };
-
-  document.head.appendChild(captchaScript);
-}
-
-
-
       if (captchaWrap) captchaWrap.hidden = false;
 
       window.onKhotwaRecaptchaLoaded = renderCaptcha;
