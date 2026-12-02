@@ -721,7 +721,7 @@
   /* -----------------------------------------
      Initialize page features
   ----------------------------------------- */
-
+  initNavigation();
   initCurrentYear();
   initPartners();
   initGallery();
