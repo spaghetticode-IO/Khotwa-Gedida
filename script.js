@@ -512,12 +512,45 @@
       }
     }
 
-    function loadRecaptcha() {
-      if (!emailConfigReady() || !captchaConfigReady() || !captchaContainer) {
-        if (captchaWrap) captchaWrap.hidden = true;
-        showSetupNotice();
-        return;
-      }
+    
+function loadRecaptcha() {
+  if (!CONFIG.ENABLE_RECAPTCHA) {
+    if (captchaWrap) captchaWrap.hidden = true;
+    return;
+  }
+
+  if (!emailConfigReady() || !captchaConfigReady() || !captchaContainer) {
+    if (captchaWrap) captchaWrap.hidden = true;
+    showSetupNotice();
+    return;
+  }
+
+  if (captchaWrap) captchaWrap.hidden = false;
+
+  window.onKhotwaRecaptchaLoaded = renderCaptcha;
+
+  const existingScript = $('script[data-khotwa-recaptcha="true"]');
+  if (existingScript) return;
+
+  const captchaScript = document.createElement("script");
+  captchaScript.src =
+    "https://www.google.com/recaptcha/api.js?onload=onKhotwaRecaptchaLoaded&render=explicit&hl=ar";
+  captchaScript.async = true;
+  captchaScript.defer = true;
+  captchaScript.dataset.khotwaRecaptcha = "true";
+  captchaScript.onerror = () => {
+    captchaReady = false;
+    showMessage(
+      formMessage,
+      "تعذر تحميل خدمة التحقق.",
+      "error"
+    );
+  };
+
+  document.head.appendChild(captchaScript);
+}
+
+
 
       if (captchaWrap) captchaWrap.hidden = false;
 
@@ -602,8 +635,7 @@
         address: String(values.get("address") || "").trim(),
         job: String(values.get("job") || "").trim(),
         registered_at: formatCairoDateTime(),
-        consent_text: "تمت الموافقة على سياسة الخصوصية واستخدام البيانات للتواصل بشأن أنشطة وفعاليات الحملة.",
-        "g-recaptcha-response": captchaToken
+        consent_text: "تمت الموافقة على سياسة الخصوصية واستخدام البيانات للتواصل بشأن أنشطة وفعاليات الحملة."
       };
     }
 
@@ -666,33 +698,11 @@
         return;
       }
 
-      if (!captchaConfigReady() || captchaWidgetId === null || !window.grecaptcha) {
-        showMessage(
-          formMessage,
-          "لم يتم تفعيل reCAPTCHA v2 بعد. لا يمكن إرسال التسجيل قبل تفعيل الحماية من الرسائل الآلية.",
-          "error"
-        );
-        showSetupNotice();
-        return;
-      }
-
-      let captchaToken = "";
-      try {
-        captchaToken = window.grecaptcha.getResponse(captchaWidgetId);
-      } catch (error) {
-        console.warn("Could not read the reCAPTCHA response.", error);
-      }
-
-      if (!captchaToken || !captchaReady) {
-        showMessage(formMessage, "يرجى إكمال اختبار التحقق قبل إرسال التسجيل.", "error");
-        return;
-      }
-
       setLoading(true);
       lastRequestStartedAt = Date.now();
 
       try {
-        const templateParams = buildTemplateParams(captchaToken);
+        const templateParams = buildTemplateParams();
 
         await window.emailjs.send(
           CONFIG.EMAILJS_SERVICE_ID,
